@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameHub - Play Free Online Games</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        header {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .logo i {
+            color: #fdbb2d;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            color: #fdbb2d;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background-color: rgba(0, 0, 0, 0.5);
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #fdbb2d;
+            color: #1a2a6c;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            background-color: #ffcc44;
+        }
+
+        .games-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .game-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .game-image {
+            height: 200px;
+            background-color: #2c3e50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #fdbb2d;
+        }
+
+        .game-content {
+            padding: 20px;
+        }
+
+        .game-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .game-content p {
+            margin-bottom: 15px;
+            line-height: 1.5;
+            color: #e0e0e0;
+        }
+
+        .play-btn {
+            display: inline-block;
+            background-color: rgba(253, 187, 45, 0.9);
+            color: #1a2a6c;
+            padding: 8px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .play-btn:hover {
+            background-color: #ffcc44;
+        }
+
+        .game-section {
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            display: none;
+        }
+
+        .game-area {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            min-height: 400px;
+        }
+
+        footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #fdbb2d;
+        }
+
+        .active-game {
+            display: block;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .back-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .games-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Tic Tac Toe Game Styles */
+        .tic-tac-toe {
+            text-align: center;
+        }
+        
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            max-width: 300px;
+            margin: 20px auto;
+        }
+        
+        .cell {
+            width: 100px;
+            height: 100px;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .cell:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .game-message {
+            margin: 20px 0;
+            font-size: 1.2rem;
+            height: 30px;
+        }
+        
+        .reset-btn {
+            background-color: #fdbb2d;
+            color: #1a2a6c;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin: 5px;
+        }
+        
+        .reset-btn:hover {
+            background-color: #ffcc44;
+        }
+
+        /* Memory Game Styles */
+        .memory-game {
+            text-align: center;
+        }
+        
+        .memory-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 500px;
+            margin: 20px auto;
+        }
+        
+        .memory-card {
+            width: 100px;
+            height: 100px;
+            background-color: #1a2a6c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: transform 0.5s;
+            transform-style: preserve-3d;
+        }
+        
+        .memory-card.flipped {
+            transform: rotateY(180deg);
+            background-color: #fdbb2d;
+            color: #1a2a6c;
+        }
+        
+        .memory-card.matched {
+            visibility: hidden;
+        }
+        
+        .memory-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+        }
+        
+        .stat {
+            font-size: 1.2rem;
+        }
+
+        /* Dice Game Styles */
+        .dice-game {
+            text-align: center;
+        }
+        
+        .dice-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .dice {
+            width: 100px;
+            height: 100px;
+            background-color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #1a2a6c;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .roll-btn {
+            background-color: #fdbb2d;
+            color: #1a2a6c;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: background-color 0.3s;
+            margin: 10px;
+        }
+        
+        .roll-btn:hover {
+            background-color: #ffcc44;
+        }
+        
+        .dice-result {
+            font-size: 1.5rem;
+            margin: 20px 0;
+            min-height: 30px;
+        }
+
+        /* Snake Game Styles */
+        .snake-game {
+            text-align: center;
+        }
+        
+        .snake-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        #snakeCanvas {
+            border: 2px solid #fdbb2d;
+            border-radius: 5px;
+            background-color: #1a2a6c;
+        }
+        
+        .snake-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .snake-control-btn {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid #fdbb2d;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .snake-control-btn:hover {
+            background-color: rgba(253, 187, 45, 0.2);
+        }
+        
+        .snake-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+        }
+
+        /* Puzzle Game Styles */
+        .puzzle-game {
+            text-align: center;
+        }
+        
+        .puzzle-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0;
+        }
+        
+        .puzzle-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            width: 300px;
+            height: 300px;
+            margin: 20px auto;
+            background-color: #1a2a6c;
+            padding: 5px;
+            border-radius: 5px;
+        }
+        
+        .puzzle-piece {
+            width: 100%;
+            height: 100%;
+            background-color: #fdbb2d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #1a2a6c;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: transform 0.3s;
+        }
+        
+        .puzzle-piece.empty {
+            background-color: transparent;
+            cursor: default;
+        }
+        
+        .puzzle-piece.moving {
+            transform: scale(0.95);
+        }
+        
+        .puzzle-controls {
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-gamepad"></i>
+            <span>GameHub</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" id="home-link">Home</a></li>
+                <li><a href="#" id="games-link">Games</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Play Free Online Games</h1>
+        <p>Discover the best collection of free online games. Challenge yourself with puzzles, action games, strategy games and more!</p>
+        <a href="#" class="cta-button" id="view-games">Play Now</a>
+    </section>
+
+    <section id="games-section">
+        <h2 style="text-align: center; margin-bottom: 30px; font-size: 2.5rem;">Popular Games</h2>
+        <div class="games-container">
+            <div class="game-card" data-game="tictactoe">
+                <div class="game-image">
+                    <i class="fas fa-chess-board"></i>
+                </div>
+                <div class="game-content">
+                    <h3>Tic Tac Toe</h3>
+                    <p>The classic game of X and O. Test your strategy skills against our smart AI.</p>
+                    <span class="play-btn">Play Now</span>
+                </div>
+            </div>
+            
+            <div class="game-card" data-game="memory">
+                <div class="game-image">
+                    <i class="fas fa-puzzle-piece"></i>
+                </div>
+                <div class="game-content">
+                    <h3>Memory Match</h3>
+                    <p>Test your memory with this challenging card matching game. Find all pairs to win!</p>
+                    <span class="play-btn">Play Now</span>
+                </div>
+            </div>
+            
+            <div class="game-card" data-game="dice">
+                <div class="game-image">
+                    <i class="fas fa-dice"></i>
+                </div>
+                <div class="game-content">
+                    <h3>Dice Roll</h3>
+                    <p>Feeling lucky? Roll the dice and see if fortune favors you today!</p>
+                    <span class="play-btn">Play Now</span>
+                </div>
+            </div>
+            
+            <div class="game-card" data-game="snake">
+                <div class="game-image">
+                    <i class="fas fa-stroopwafel"></i>
+                </div>
+                <div class="game-content">
+                    <h3>Snake Game</h3>
+                    <p>The classic snake game. Eat the food and grow without hitting the walls or yourself!</p>
+                    <span class="play-btn">Play Now</span>
+                </div>
+            </div>
+            
+            <div class="game-card" data-game="puzzle">
+                <div class="game-image">
+                    <i class="fas fa-th"></i>
+                </div>
+                <div class="game-content">
+                    <h3>Slide Puzzle</h3>
+                    <p>Arrange the tiles in order by sliding them around. A classic brain teaser!</p>
+                    <span class="play-btn">Play Now</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tic Tac Toe Game -->
+    <section id="tictactoe-game" class="game-section">
+        <a href="#" class="back-btn" id="back-from-tictactoe"><i class="fas fa-arrow-left"></i> Back to Games</a>
+        <h2 style="text-align: center; margin-bottom: 20px;">Tic Tac Toe</h2>
+        <div class="tic-tac-toe game-area">
+            <div class="game-message" id="message">Your turn (X)</div>
+            <div class="board" id="board">
+                <div class="cell" data-cell-index="0"></div>
+                <div class="cell" data-cell-index="1"></div>
+                <div class="cell" data-cell-index="2"></div>
+                <div class="cell" data-cell-index="3"></div>
+                <div class="cell" data-cell-index="4"></div>
+                <div class="cell" data-cell-index="5"></div>
+                <div class="cell" data-cell-index="6"></div>
+                <div class="cell" data-cell-index="7"></div>
+                <div class="cell" data-cell-index="8"></div>
+            </div>
+            <button class="reset-btn" id="resetButton">Reset Game</button>
+        </div>
+    </section>
+
+    <!-- Memory Game -->
+    <section id="memory-game" class="game-section">
+        <a href="#" class="back-btn" id="back-from-memory"><i class="fas fa-arrow-left"></i> Back to Games</a>
+        <h2 style="text-align: center; margin-bottom: 20px;">Memory Match</h2>
+        <div class="memory-game game-area">
+            <div class="memory-stats">
+                <div class="stat">Moves: <span id="move-count">0</span></div>
+                <div class="stat">Matches: <span id="match-count">0</span>/8</div>
+            </div>
+            <div class="memory-board" id="memory-board"></div>
+            <button class="reset-btn" id="resetMemory">Reset Game</button>
+        </div>
+    </section>
+
+    <!-- Dice Game -->
+    <section id="dice-game" class="game-section">
+        <a href="#" class="back-btn" id="back-from-dice"><i class="fas fa-arrow-left"></i> Back to Games</a>
+        <h2 style="text-align: center; margin-bottom: 20px;">Dice Roll</h2>
+        <div class="dice-game game-area">
+            <div class="dice-container">
+                <div class="dice" id="dice1">1</div>
+                <div class="dice" id="dice2">1</div>
+            </div>
+            <div class="dice-result" id="dice-result"></div>
+            <button class="roll-btn" id="rollDice">Roll Dice</button>
+            <div class="dice-stats">
+                <div class="stat">Total Rolls: <span id="roll-count">0</span></div>
+                <div class="stat">Highest Roll: <span id="highest-roll">0</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Snake Game -->
+    <section id="snake-game" class="game-section">
+        <a href="#" class="back-btn" id="back-from-snake"><i class="fas fa-arrow-left"></i> Back to Games</a>
+        <h2 style="text-align: center; margin-bottom: 20px;">Snake Game</h2>
+        <div class="snake-game game-area">
+            <div class="snake-stats">
+                <div class="stat">Score: <span id="snake-score">0</span></div>
+                <div class="stat">High Score: <span id="snake-high-score">0</span></div>
+            </div>
+            <div class="snake-container">
+                <canvas id="snakeCanvas" width="400" height="400"></canvas>
+            </div>
+            <div class="snake-controls">
+                <button class="snake-control-btn" id="startSnake">Start Game</button>
+                <button class="snake-control-btn" id="pauseSnake">Pause</button>
+                <button class="snake-control-btn" id="resetSnake">Reset</button>
+            </div>
+            <p>Use arrow keys to control the snake</p>
+        </div>
+    </section>
+
+    <!-- Puzzle Game -->
+    <section id="puzzle-game" class="game-section">
+        <a href="#" class="back-btn" id="back-from-puzzle"><i class="fas fa-arrow-left"></i> Back to Games</a>
+        <h2 style="text-align: center; margin-bottom: 20px;">Slide Puzzle</h2>
+        <div class="puzzle-game game-area">
+            <div class="puzzle-stats">
+                <div class="stat">Moves: <span id="puzzle-moves">0</span></div>
+                <div class="stat">Time: <span id="puzzle-time">0</span>s</div>
+            </div>
+            <div class="puzzle-container">
+                <div class="puzzle-board" id="puzzle-board"></div>
+            </div>
+            <div class="puzzle-controls">
+                <button class="reset-btn" id="resetPuzzle">Reset Puzzle</button>
+                <button class="reset-btn" id="shufflePuzzle">Shuffle</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p>&copy; 2023 GameHub. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Navigation and Game Selection
+        document.addEventListener('DOMContentLoaded', () => {
+            const gamesSection = document.getElementById('games-section');
+            const gameSections = document.querySelectorAll('.game-section');
+            const gameCards = document.querySelectorAll('.game-card');
+            const homeLink = document.getElementById('home-link');
+            const gamesLink = document.getElementById('games-link');
+            const viewGamesBtn = document.getElementById('view-games');
+            
+            // Show games section when clicking on games link or button
+            function showGamesSection() {
+                gamesSection.scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            gamesLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                showGamesSection();
+            });
+            
+            viewGamesBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                showGamesSection();
+            });
+            
+            // Show home section
+            homeLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('home').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Game card click handlers
+            gameCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const gameId = card.getAttribute('data-game') + '-game';
+                    // Hide all game sections
+                    gameSections.forEach(section => {
+                        section.classList.remove('active-game');
+                    });
+                    // Show selected game
+                    document.getElementById(gameId).classList.add('active-game');
+                    document.getElementById(gameId).scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+            
+            // Back button handlers
+            document.getElementById('back-from-tictactoe').addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('tictactoe-game').classList.remove('active-game');
+                showGamesSection();
+            });
+            
+            document.getElementById('back-from-memory').addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('memory-game').classList.remove('active-game');
+                showGamesSection();
+            });
+            
+            document.getElementById('back-from-dice').addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('dice-game').classList.remove('active-game');
+                showGamesSection();
+            });
+            
+            document.getElementById('back-from-snake').addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('snake-game').classList.remove('active-game');
+                showGamesSection();
+            });
+            
+            document.getElementById('back-from-puzzle').addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('puzzle-game').classList.remove('active-game');
+                showGamesSection();
+            });
+            
+            // Initialize all games
+            initTicTacToe();
+            initMemoryGame();
+            initDiceGame();
+            initSnakeGame();
+            initPuzzleGame();
+        });
+
+        // Tic Tac Toe Game Logic
+        function initTicTacToe() {
+            const cells = document.querySelectorAll('#tictactoe-game .cell');
+            const message = document.getElementById('message');
+            const resetButton = document.getElementById('resetButton');
+            
+            let currentPlayer = 'X';
+            let gameBoard = ['', '', '', '', '', '', '', '', ''];
+            let gameActive = true;
+            
+            const winningConditions = [
+                [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
+                [0, 3, 6], [1, 4, 7], [2, 5, 8], // columns
+                [0, 4, 8], [2, 4, 6]             // diagonals
+            ];
+            
+            function handleCellClick(e) {
+                const cell = e.target;
+                const cellIndex = parseInt(cell.getAttribute('data-cell-index'));
+                
+                if (gameBoard[cellIndex] !== '' || !gameActive) return;
+                
+                gameBoard[cellIndex] = currentPlayer;
+                cell.textContent = currentPlayer;
+                
+                if (checkWin()) {
+                    message.textContent = `Player ${currentPlayer} wins!`;
+                    gameActive = false;
+                    return;
+                }
+                
+                if (checkDraw()) {
+                    message.textContent = "It's a draw!";
+                    gameActive = false;
+                    return;
+                }
+                
+                currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+                message.textContent = `Player ${currentPlayer}'s turn`;
+            }
+            
+            function checkWin() {
+                for (let i = 0; i < winningConditions.length; i++) {
+                    const [a, b, c] = winningConditions[i];
+                    if (gameBoard[a] && gameBoard[a] === gameBoard[b] && gameBoard[a] === gameBoard[c]) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+            
+            function checkDraw() {
+                return !gameBoard.includes('');
+            }
+            
+            function resetGame() {
+                currentPlayer = 'X';
+                gameBoard = ['', '', '', '', '', '', '', '', ''];
+                gameActive = true;
+                message.textContent = "Your turn (X)";
+                
+                cells.forEach(cell => {
+                    cell.textContent = '';
+                });
+            }
+            
+            cells.forEach(cell => {
+                cell.addEventListener('click', handleCellClick);
+            });
+            
+            resetButton.addEventListener('click', resetGame);
+        }
+
+        // Memory Game Logic
+        function initMemoryGame() {
+            const memoryBoard = document.getElementById('memory-board');
+            const moveCountElement = document.getElementById('move-count');
+            const matchCountElement = document.getElementById('match-count');
+            const resetButton = document.getElementById('resetMemory');
+            
+            let cards = ['A', 'A', 'B', 'B', 'C', 'C', 'D', 'D', 'E', 'E', 'F', 'F', 'G', 'G', 'H', 'H'];
+            let flippedCards = [];
+            let matchedCards = [];
+            let moveCount = 0;
+            let canFlip = true;
+            
+            // Shuffle cards
+            function shuffleCards() {
+                for (let i = cards.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [cards[i], cards[j]] = [cards[j], cards[i]];
+                }
+            }
+            
+            // Create memory board
+            function createBoard() {
+                memoryBoard.innerHTML = '';
+                shuffleCards();
+                
+                cards.forEach((card, index) => {
+                    const cardElement = document.createElement('div');
+                    cardElement.classList.add('memory-card');
+                    cardElement.setAttribute('data-card', card);
+                    cardElement.setAttribute('data-index', index);
+                    cardElement.textContent = '?';
+                    
+                    cardElement.addEventListener('click', flipCard);
+                    memoryBoard.appendChild(cardElement);
+                });
+            }
+            
+            // Flip card
+            function flipCard() {
+                if (!canFlip) return;
+                if (flippedCards.length === 2) return;
+                if (this.classList.contains('flipped') || this.classList.contains('matched')) return;
+                
+                this.classList.add('flipped');
+                this.textContent = this.getAttribute('data-card');
+                flippedCards.push(this);
+                
+                if (flippedCards.length === 2) {
+                    moveCount++;
+                    moveCountElement.textContent = moveCount;
+                    canFlip = false;
+                    
+                    setTimeout(checkMatch, 1000);
+                }
+            }
+            
+            // Check if cards match
+            function checkMatch() {
+                const card1 = flippedCards[0];
+                const card2 = flippedCards[1];
+                
+                if (card1.getAttribute('data-card') === card2.getAttribute('data-card')) {
+                    card1.classList.add('matched');
+                    card2.classList.add('matched');
+                    matchedCards.push(card1, card2);
+                    
+                    matchCountElement.textContent = matchedCards.length / 2;
+                    
+                    if (matchedCards.length === cards.length) {
+                        setTimeout(() => {
+                            alert(`Congratulations! You won in ${moveCount} moves!`);
+                        }, 500);
+                    }
+                } else {
+                    card1.classList.remove('flipped');
+                    card2.classList.remove('flipped');
+                    card1.textContent = '?';
+                    card2.textContent = '?';
+                }
+                
+                flippedCards = [];
+                canFlip = true;
+            }
+            
+            // Reset game
+            function resetGame() {
+                flippedCards = [];
+                matchedCards = [];
+                moveCount = 0;
+                moveCountElement.textContent = moveCount;
+                matchCountElement.textContent = '0';
+                createBoard();
+            }
+            
+            resetButton.addEventListener('click', resetGame);
+            createBoard();
+        }
+
+        // Dice Game Logic
+        function initDiceGame() {
+            const dice1 = document.getElementById('dice1');
+            const dice2 = document.getElementById('dice2');
+            const rollButton = document.getElementById('rollDice');
+            const resultElement = document.getElementById('dice-result');
+            const rollCountElement = document.getElementById('roll-count');
+            const highestRollElement = document.getElementById('highest-roll');
+            
+            let rollCount = 0;
+            let highestRoll = 0;
+            
+            function rollDice() {
+                const dice1Value = Math.floor(Math.random() * 6) + 1;
+                const dice2Value = Math.floor(Math.random() * 6) + 1;
+                const total = dice1Value + dice2Value;
+                
+                dice1.textContent = dice1Value;
+                dice2.textContent = dice2Value;
+                
+                rollCount++;
+                rollCountElement.textContent = rollCount;
+                
+                if (total > highestRoll) {
+                    highestRoll = total;
+                    highestRollElement.textContent = highestRoll;
+                }
+                
+                // Display result message
+                if (total === 2) {
+                    resultElement.textContent = "Snake eyes! You rolled the lowest possible!";
+                } else if (total === 12) {
+                    resultElement.textContent = "Boxcars! You rolled the highest possible!";
+                } else if (total >= 10) {
+                    resultElement.textContent = "Great roll! That's a high number!";
+                } else if (total <= 4) {
+                    resultElement.textContent = "Low roll. Better luck next time!";
+                } else {
+                    resultElement.textContent = `You rolled ${total}.`;
+                }
+            }
+            
+            rollButton.addEventListener('click', rollDice);
+        }
+
+        // Snake Game Logic
+        function initSnakeGame() {
+            const canvas = document.getElementById('snakeCanvas');
+            const ctx = canvas.getContext('2d');
+            const scoreElement = document.getElementById('snake-score');
+            const highScoreElement = document.getElementById('snake-high-score');
+            const startButton = document.getElementById('startSnake');
+            const pauseButton = document.getElementById('pauseSnake');
+            const resetButton = document.getElementById('resetSnake');
+            
+            const gridSize = 20;
+            const tileCount = canvas.width / gridSize;
+            
+            let snake = [];
+            let food = {};
+            let dx = 0;
+            let dy = 0;
+            let score = 0;
+            let highScore = localStorage.getItem('snakeHighScore') || 0;
+            let gameInterval;
+            let isPaused = false;
+            let gameRunning = false;
+            
+            highScoreElement.textContent = highScore;
+            
+            function initGame() {
+                snake = [{x: 10, y: 10}];
+                food = {
+                    x: Math.floor(Math.random() * tileCount),
+                    y: Math.floor(Math.random() * tileCount)
+                };
+                dx = 0;
+                dy = 0;
+                score = 0;
+                scoreElement.textContent = score;
+                
+                if (gameInterval) clearInterval(gameInterval);
+                gameInterval = setInterval(gameLoop, 100);
+                gameRunning = true;
+                isPaused = false;
+            }
+            
+            function gameLoop() {
+                if (isPaused) return;
+                
+                update();
+                draw();
+            }
+            
+            function update() {
+                // Move snake
+                const head = {x: snake[0].x + dx, y: snake[0].y + dy};
+                
+                // Check wall collision
+                if (head.x < 0 || head.x >= tileCount || head.y < 0 || head.y >= tileCount) {
+                    gameOver();
+                    return;
+                }
+                
+                // Check self collision
+                for (let segment of snake) {
+                    if (head.x === segment.x && head.y === segment.y) {
+                        gameOver();
+                        return;
+                    }
+                }
+                
+                snake.unshift(head);
+                
+                // Check food collision
+                if (head.x === food.x && head.y === food.y) {
+                    score += 10;
+                    scoreElement.textContent = score;
+                    
+                    if (score > highScore) {
+                        highScore = score;
+                        highScoreElement.textContent = highScore;
+                        localStorage.setItem('snakeHighScore', highScore);
+                    }
+                    
+                    // Generate new food
+                    food = {
+                        x: Math.floor(Math.random() * tileCount),
+                        y: Math.floor(Math.random() * tileCount)
+                    };
+                } else {
+                    snake.pop();
+                }
+            }
+            
+            function draw() {
+                // Clear canvas
+                ctx.fillStyle = '#1a2a6c';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                // Draw snake
+                ctx.fillStyle = '#fdbb2d';
+                for (let segment of snake) {
+                    ctx.fillRect(segment.x * gridSize, segment.y * gridSize, gridSize - 2, gridSize - 2);
+                }
+                
+                // Draw food
+                ctx.fillStyle = '#b21f1f';
+                ctx.fillRect(food.x * gridSize, food.y * gridSize, gridSize - 2, gridSize - 2);
+            }
+            
+            function gameOver() {
+                clearInterval(gameInterval);
+                gameRunning = false;
+                alert(`Game Over! Your score: ${score}`);
+            }
+            
+            function changeDirection(event) {
+                if (!gameRunning || isPaused) return;
+                
+                const LEFT_KEY = 37;
+                const RIGHT_KEY = 39;
+                const UP_KEY = 38;
+                const DOWN_KEY = 40;
+                
+                const keyPressed = event.keyCode;
+                const goingUp = dy === -1;
+                const goingDown = dy === 1;
+                const goingRight = dx === 1;
+                const goingLeft = dx === -1;
+                
+                if (keyPressed === LEFT_KEY && !goingRight) {
+                    dx = -1;
+                    dy = 0;
+                }
+                
+                if (keyPressed === UP_KEY && !goingDown) {
+                    dx = 0;
+                    dy = -1;
+                }
+                
+                if (keyPressed === RIGHT_KEY && !goingLeft) {
+                    dx = 1;
+                    dy = 0;
+                }
+                
+                if (keyPressed === DOWN_KEY && !goingUp) {
+                    dx = 0;
+                    dy = 1;
+                }
+            }
+            
+            function togglePause() {
+                if (!gameRunning) return;
+                isPaused = !isPaused;
+                pauseButton.textContent = isPaused ? 'Resume' : 'Pause';
+            }
+            
+            startButton.addEventListener('click', initGame);
+            pauseButton.addEventListener('click', togglePause);
+            resetButton.addEventListener('click', initGame);
+            document.addEventListener('keydown', changeDirection);
+            
+            // Initial draw
+            draw();
+        }
+
+        // Puzzle Game Logic
+        function initPuzzleGame() {
+            const puzzleBoard = document.getElementById('puzzle-board');
+            const movesElement = document.getElementById('puzzle-moves');
+            const timeElement = document.getElementById('puzzle-time');
+            const resetButton = document.getElementById('resetPuzzle');
+            const shuffleButton = document.getElementById('shufflePuzzle');
+            
+            let puzzleState = [1, 2, 3, 4, 5, 6, 7, 8, 0]; // 0 represents empty space
+            let emptyIndex = 8;
+            let moves = 0;
+            let time = 0;
+            let timerInterval;
+            
+            // Create puzzle board
+            function createBoard() {
+                puzzleBoard.innerHTML = '';
+                
+                puzzleState.forEach((value, index) => {
+                    const piece = document.createElement('div');
+                    piece.classList.add('puzzle-piece');
+                    if (value === 0) {
+                        piece.classList.add('empty');
+                    } else {
+                        piece.textContent = value;
+                        piece.setAttribute('data-value', value);
+                        piece.addEventListener('click', movePiece);
+                    }
+                    puzzleBoard.appendChild(piece);
+                });
+            }
+            
+            // Move puzzle piece
+            function movePiece() {
+                const value = parseInt(this.getAttribute('data-value'));
+                const valueIndex = puzzleState.indexOf(value);
+                
+                // Check if piece can move (adjacent to empty space)
+                if (isAdjacent(valueIndex, emptyIndex)) {
+                    // Swap positions
+                    [puzzleState[valueIndex], puzzleState[emptyIndex]] = [puzzleState[emptyIndex], puzzleState[valueIndex]];
+                    emptyIndex = valueIndex;
+                    
+                    moves++;
+                    movesElement.textContent = moves;
+                    
+                    createBoard();
+                    
+                    // Check if puzzle is solved
+                    if (isSolved()) {
+                        clearInterval(timerInterval);
+                        setTimeout(() => {
+                            alert(`Congratulations! You solved the puzzle in ${moves} moves and ${time} seconds!`);
+                        }, 500);
+                    }
+                }
+            }
+            
+            // Check if two indices are adjacent
+            function isAdjacent(index1, index2) {
+                const row1 = Math.floor(index1 / 3);
+                const col1 = index1 % 3;
+                const row2 = Math.floor(index2 / 3);
+                const col2 = index2 % 3;
+                
+                return (Math.abs(row1 - row2) === 1 && col1 === col2) || 
+                       (Math.abs(col1 - col2) === 1 && row1 === row2);
+            }
+            
+            // Check if puzzle is solved
+            function isSolved() {
+                for (let i = 0; i < 8; i++) {
+                    if (puzzleState[i] !== i + 1) {
+                        return false;
+                    }
+                }
+                return puzzleState[8] === 0;
+            }
+            
+            // Shuffle puzzle
+            function shufflePuzzle() {
+                clearInterval(timerInterval);
+                
+                // Reset state
+                puzzleState = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+                emptyIndex = 8;
+                moves = 0;
+                time = 0;
+                movesElement.textContent = moves;
+                timeElement.textContent = time;
+                
+                // Shuffle by making random valid moves
+                for (let i = 0; i < 1000; i++) {
+                    const adjacentIndices = [];
+                    for (let j = 0; j < 9; j++) {
+                        if (isAdjacent(j, emptyIndex)) {
+                            adjacentIndices.push(j);
+                        }
+                    }
+                    
+                    const randomIndex = adjacentIndices[Math.floor(Math.random() * adjacentIndices.length)];
+                    [puzzleState[randomIndex], puzzleState[emptyIndex]] = [puzzleState[emptyIndex], puzzleState[randomIndex]];
+                    emptyIndex = randomIndex;
+                }
+                
+                createBoard();
+                
+                // Start timer
+                timerInterval = setInterval(() => {
+                    time++;
+                    timeElement.textContent = time;
+                }, 1000);
+            }
+            
+            // Reset puzzle to solved state
+            function resetPuzzle() {
+                clearInterval(timerInterval);
+                puzzleState = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+                emptyIndex = 8;
+                moves = 0;
+                time = 0;
+                movesElement.textContent = moves;
+                timeElement.textContent = time;
+                createBoard();
+            }
+            
+            resetButton.addEventListener('click', resetPuzzle);
+            shuffleButton.addEventListener('click', shufflePuzzle);
+            
+            // Initialize board
+            createBoard();
+        }
+    </script>
+</body>
+</html>
